@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogPost from "../../views/BlogPost.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", (entry) => entry.data.lang === "es" && !entry.data.draft);
+  return posts.map((post) => ({ params: { slug: post.data.translationKey } }));
+}
+
+const { slug } = Astro.params;
+const translationKey = slug as string;
+const posts = await getCollection(
+  "blog",
+  (entry) => entry.data.lang === "es" && entry.data.translationKey === translationKey,
+);
+const title = posts[0]?.data.title ?? "Blog";
+const description = posts[0]?.data.description ?? "";
+---
+
+<BaseLayout lang="es" title={title} description={description} path={`/blog/${translationKey}`}>
+  <BlogPost lang="es" translationKey={translationKey} />
+</BaseLayout>

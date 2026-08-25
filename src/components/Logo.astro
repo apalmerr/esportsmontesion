@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+  alt?: string;
+}
+
+const { class: className = "h-12 w-auto", alt = "C.D.E. Montesión" } = Astro.props;
+---
+
+<span class="inline-flex shrink-0 items-center justify-center rounded-md bg-sand p-0.5 ring-1 ring-white/25">
+  <img
+    src="/images/logo.png"
+    alt={alt}
+    width="256"
+    height="256"
+    class:list={[className, "object-contain object-center"]}
+  />
+</span>

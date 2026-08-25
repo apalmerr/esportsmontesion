@@ -1,0 +1,61 @@
+---
+import ContactForm from "../components/ContactForm.astro";
+import ActionButtons from "../components/ActionButtons.astro";
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import club from "../data/club.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const phone = club.phone || t.contact.phoneValue;
+---
+
+<section class="bg-navy text-sand">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <h1 class="font-display text-5xl uppercase sm:text-6xl">{t.contact.title}</h1>
+    <p class="mt-3 max-w-2xl text-sand/75">{t.contact.lead}</p>
+    <div class="mt-6">
+      <ActionButtons lang={lang} showPlaytomic showCall showWhatsapp />
+    </div>
+  </div>
+</section>
+<section class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2">
+  <div class="rounded-3xl border border-line bg-white p-6">
+    <h2 class="font-display text-3xl uppercase">{t.contact.infoTitle}</h2>
+    <dl class="mt-6 space-y-4 text-sm">
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-muted">{t.contact.address}</dt>
+        <dd class="mt-1">
+          <a class="hover:text-accent" href={club.mapsUrl} target="_blank" rel="noopener noreferrer">{club.address}</a>
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-muted">{t.contact.phone}</dt>
+        <dd class="mt-1">{phone}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-muted">{t.contact.email}</dt>
+        <dd class="mt-1">
+          <a class="text-accent" href={`mailto:${club.email}`}>{club.email}</a>
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-muted">{t.contact.hours}</dt>
+        <dd class="mt-1">{club.hours[lang]}</dd>
+      </div>
+    </dl>
+    <div class="placeholder-frame mt-8 flex min-h-48 items-center justify-center rounded-2xl border border-dashed border-navy/20 bg-navy text-center text-sm text-sand/70">
+      {t.contact.mapPlaceholder}
+    </div>
+  </div>
+  <div class="rounded-3xl border border-line bg-white p-6">
+    <h2 class="font-display text-3xl uppercase">{t.contact.formTitle}</h2>
+    <div class="mt-6">
+      <ContactForm lang={lang} />
+    </div>
+  </div>
+</section>

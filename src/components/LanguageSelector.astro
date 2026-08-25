@@ -1,0 +1,96 @@
+---
+import { type Lang, languageShort } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import { switchLangPath } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+  compact?: boolean;
+}
+
+const { lang, currentPath, compact = false } = Astro.props;
+const t = useTranslations(lang);
+const options: Lang[] = ["es", "ca", "en"];
+---
+
+<div class="relative" data-lang-selector>
+  <button
+    type="button"
+    class:list={[
+      "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wide uppercase",
+      compact
+        ? "border-navy/20 bg-white text-navy shadow-sm"
+        : "border-white/15 bg-white/5 text-sand",
+    ]}
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    aria-label={t.language.choose}
+    data-lang-button
+  >
+    <span class="size-1.5 rounded-full bg-field-light"></span>
+    <span data-lang-current>{languageShort[lang]}</span>
+    <svg class="size-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path
+        fill-rule="evenodd"
+        d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+        clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <ul
+    class:list={[
+      "absolute right-0 z-40 mt-2 hidden min-w-40 overflow-hidden rounded-xl border py-1 shadow-xl",
+      compact ? "border-line bg-white" : "border-white/10 bg-navy-deep",
+    ]}
+    role="listbox"
+    data-lang-menu
+  >
+    {
+      options.map((code) => (
+        <li>
+          <a
+            href={currentPath === "/carta" ? "/carta" : switchLangPath(code, currentPath)}
+            hreflang={code}
+            data-set-lang={code}
+            class:list={[
+              "block px-3 py-2 text-sm",
+              compact ? "text-ink hover:bg-mist" : "text-sand/90 hover:bg-white/10",
+              code === lang && "font-semibold",
+            ]}
+            aria-current={code === lang ? "true" : undefined}
+          >
+            {code === "es" ? "Castellano" : code === "ca" ? "Català" : "English"}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll("[data-lang-selector]").forEach((root) => {
+    const button = root.querySelector("[data-lang-button]");
+    const menu = root.querySelector("[data-lang-menu]");
+    if (!(button instanceof HTMLElement) || !(menu instanceof HTMLElement)) return;
+
+    const close = () => {
+      menu.classList.add("hidden");
+      button.setAttribute("aria-expanded", "false");
+    };
+
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const open = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    document.addEventListener("click", close);
+    root.querySelectorAll("[data-set-lang]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const next = link.getAttribute("data-set-lang");
+        if (next) document.cookie = `lang=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
+      });
+    });
+  });
+</script>

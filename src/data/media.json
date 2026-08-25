@@ -1,0 +1,38 @@
+{
+  "carousel": [
+    {
+      "id": "pista",
+      "alt": {
+        "es": "Pistas del club",
+        "ca": "Pistes del club",
+        "en": "Club courts"
+      },
+      "src": ""
+    },
+    {
+      "id": "bar",
+      "alt": {
+        "es": "Bar del club",
+        "ca": "Bar del club",
+        "en": "Club bar"
+      },
+      "src": ""
+    },
+    {
+      "id": "ambiente",
+      "alt": {
+        "es": "Ambiente del club",
+        "ca": "Ambient del club",
+        "en": "Club atmosphere"
+      },
+      "src": ""
+    }
+  ],
+  "galleries": {
+    "bar": [],
+    "eventos-privados": [],
+    "padel": [],
+    "futbol-sala": [],
+    "volley": []
+  }
+}

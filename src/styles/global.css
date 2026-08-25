@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Times New Roman", ui-serif, serif;
+  --font-script: "Cormorant Garamond", "Times New Roman", ui-serif, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #0b2340;
+  --color-navy-deep: #07182c;
+  --color-ink: #122033;
+  --color-accent: #e25c2a;
+  --color-accent-dark: #c44b20;
+  --color-field: #0b2340;
+  --color-field-light: #16365c;
+  --color-sand: #f6f1e8;
+  --color-carta: #eef4fa;
+  --color-mist: #e7edf3;
+  --color-line: #d5dce6;
+  --color-muted: #5c677a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-sand);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.font-script {
+  font-family: var(--font-script);
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 28%, white);
+}
+
+.placeholder-frame {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0)),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 12px,
+      rgba(255, 255, 255, 0.04) 12px,
+      rgba(255, 255, 255, 0.04) 13px
+    );
+}
+
+.prose-montesion a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-montesion strong {
+  font-weight: 700;
+}
+
+.prose-montesion ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}

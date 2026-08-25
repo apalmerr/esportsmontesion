@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogIndex from "../../views/BlogIndex.astro";
+import { useTranslations } from "../../i18n/ui";
+
+const lang = "es" as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t.blog.title} description={t.blog.lead} path="/blog">
+  <BlogIndex lang={lang} />
+</BaseLayout>

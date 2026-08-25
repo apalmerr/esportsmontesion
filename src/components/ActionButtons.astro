@@ -1,0 +1,81 @@
+---
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import { localizePath } from "../i18n/utils";
+import club from "../data/club.json";
+
+interface Props {
+  lang: Lang;
+  showPlaytomic?: boolean;
+  showCall?: boolean;
+  showWhatsapp?: boolean;
+  showCarta?: boolean;
+  message?: string;
+  compact?: boolean;
+}
+
+const { lang, showPlaytomic = false, showCall = true, showWhatsapp = true, showCarta = false, message, compact = false } = Astro.props;
+const t = useTranslations(lang);
+const digits = (club.whatsapp || club.phone || "").replace(/\D/g, "");
+const tel = club.phone ? `tel:${club.phone.replace(/\s/g, "")}` : localizePath(lang, "/contacto");
+const waText = encodeURIComponent(message ?? t.actions.whatsappMessage);
+const wa = digits ? `https://wa.me/${digits}?text=${waText}` : localizePath(lang, "/contacto");
+const playtomic = club.playtomic[lang];
+---
+
+<div class:list={["flex flex-wrap gap-2", compact && "w-full"]}>
+  {
+    showPlaytomic && (
+      <a
+        href={playtomic}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[
+          "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-dark",
+          compact && "flex-1",
+        ]}
+      >
+        {t.actions.playtomic}
+      </a>
+    )
+  }
+  {
+    showCarta && (
+      <a
+        href="/carta"
+        class:list={[
+          "inline-flex items-center justify-center gap-2 rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-deep",
+          compact && "flex-1",
+        ]}
+      >
+        {t.actions.menu}
+      </a>
+    )
+  }
+  {
+    showWhatsapp && (
+      <a
+        href={wa}
+        class:list={[
+          "inline-flex items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-4 py-2.5 text-sm font-semibold text-navy hover:bg-mist",
+          compact && "flex-1",
+        ]}
+      >
+        {t.actions.whatsapp}
+      </a>
+    )
+  }
+  {
+    showCall && (
+      <a
+        href={tel}
+        class:list={[
+          "inline-flex items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-4 py-2.5 text-sm font-semibold text-navy hover:bg-mist",
+          compact && "flex-1",
+        ]}
+      >
+        {t.actions.call}
+      </a>
+    )
+  }
+</div>

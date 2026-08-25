@@ -1,0 +1,28 @@
+{
+  "name": "esports-montesion",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web oficial del Club Deportivo Esports Montesion — Astro + Tailwind, ES/CA/EN.",
+  "scripts": {
+    "dev": "astro dev --host",
+    "start": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "astro": "astro",
+    "cms": "npx decap-server"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.2.6"
+  },
+  "devDependencies": {
+    "@netlify/edge-functions": "^4.0.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2"
+  }
+}

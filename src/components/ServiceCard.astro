@@ -1,0 +1,31 @@
+---
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import { localizePath } from "../i18n/utils";
+import { serviceAccent, type ServiceSlug } from "../data/services";
+
+interface Props {
+  lang: Lang;
+  slug: ServiceSlug;
+}
+
+const { lang, slug } = Astro.props;
+const t = useTranslations(lang);
+const item = t.services.items[slug];
+---
+
+<a
+  href={localizePath(lang, `/servicios/${slug}`)}
+  class="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+>
+  <div class:list={["relative aspect-[16/9] bg-navy-deep placeholder-frame bg-gradient-to-br", serviceAccent[slug]]}>
+    <span class="absolute bottom-3 left-3 rounded-full bg-navy/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-sand">
+      {item.name}
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-display text-2xl uppercase">{item.name}</h3>
+    <p class="mt-2 flex-1 text-sm text-muted">{item.summary}</p>
+    <span class="mt-4 text-sm font-semibold text-accent">{lang === "en" ? "See more" : lang === "ca" ? "Veure més" : "Ver más"} →</span>
+  </div>
+</a>

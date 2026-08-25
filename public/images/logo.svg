@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">C.D.E. Montesion</title>
+  <path fill="#0B2340" d="M120 8 L222 48 V142 C222 198 174 240 120 268 C66 240 18 198 18 142 V48 Z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" d="M120 14 L214 52 V140 C214 196 170 238 120 260 C70 238 26 196 26 140 V52 Z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="2" d="M120 26 L202 60 V140 C202 188 164 226 120 246 C76 226 38 188 38 140 V60 Z"/>
+  <text x="120" y="62" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" letter-spacing="3.5">C.D.E.</text>
+  <text x="120" y="90" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-style="italic">Montesi&#xF3;n</text>
+  <path fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" d="M50 178 V126 C50 108 66 96 86 96 H96 V178"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" d="M96 178 V102 C96 86 106 76 120 76 C134 76 144 86 144 102 V178"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" d="M144 178 V126 C144 108 160 96 180 96 H190 V178"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="1.3" d="M56 134 H74 M56 146 H74 M56 158 H74 M166 134 H184 M166 146 H184 M166 158 H184"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="square" d="M120 106 V128 M111 114 H129"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="2.3" d="M120 128 V160"/>
+  <ellipse cx="120" cy="138" rx="10" ry="4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <ellipse cx="120" cy="152" rx="16" ry="5.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="1.5" d="M111 138 Q120 146 129 138 M106 152 Q120 162 134 152"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="1.8" d="M48 178 C54 166 64 166 68 178 M172 178 C178 166 188 166 192 178"/>
+</svg>

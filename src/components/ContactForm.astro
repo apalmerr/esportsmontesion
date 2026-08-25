@@ -1,0 +1,41 @@
+---
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const success = Astro.url.searchParams.get("ok") === "1";
+---
+
+<form name="contact" method="POST" action={`${Astro.url.pathname}?ok=1`} data-netlify="true" netlify-honeypot="bot-field" class="space-y-4">
+  <input type="hidden" name="form-name" value="contact" />
+  <input type="hidden" name="lang" value={lang} />
+  <p class="hidden">
+    <label>Don’t fill this out: <input name="bot-field" /></label>
+  </p>
+  {
+    success && (
+      <p class="rounded-2xl border border-field/30 bg-field/10 px-4 py-3 text-sm text-field">{t.contact.formSuccess}</p>
+    )
+  }
+  <label class="block text-sm font-medium">
+    {t.contact.formName}
+    <input name="name" required class="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2.5 outline-none ring-field focus:ring-2" />
+  </label>
+  <label class="block text-sm font-medium">
+    {t.contact.formEmail}
+    <input type="email" name="email" required class="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2.5 outline-none ring-field focus:ring-2" />
+  </label>
+  <label class="block text-sm font-medium">
+    {t.contact.formMessage}
+    <textarea name="message" rows="5" required class="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2.5 outline-none ring-field focus:ring-2"></textarea>
+  </label>
+  <button type="submit" class="w-full rounded-full bg-navy px-5 py-3 text-sm font-semibold text-sand hover:bg-navy-deep sm:w-auto">
+    {t.contact.formSubmit}
+  </button>
+  <p class="text-xs text-muted">{t.contact.formNote}</p>
+</form>

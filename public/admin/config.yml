@@ -1,0 +1,171 @@
+backend:
+  name: git-gateway
+  branch: main
+local_backend: true
+locale: es
+display_url: https://esportsmontesion.netlify.app
+media_folder: public/images/uploads
+public_folder: /images/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: carta
+    label: Carta del bar
+    files:
+      - name: menu
+        label: Menú / carta
+        file: src/data/carta.json
+        preview_path: carta
+        fields:
+          - { name: updatedAt, label: Fecha de actualización, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+          - name: notice
+            label: Aviso (debajo del título)
+            widget: object
+            fields:
+              - { name: es, label: Castellano, widget: string }
+              - { name: ca, label: Català, widget: string }
+              - { name: en, label: English, widget: string }
+          - name: categories
+            label: Categorías
+            widget: list
+            summary: "{{fields.name.es}}"
+            fields:
+              - { name: id, label: Id interno, widget: string, hint: "Sin espacios. Ej: picoteo" }
+              - name: name
+                label: Nombre de la categoría
+                widget: object
+                fields:
+                  - { name: es, label: Castellano, widget: string }
+                  - { name: ca, label: Català, widget: string }
+                  - { name: en, label: English, widget: string }
+              - name: note
+                label: Nota de la categoría
+                widget: object
+                required: false
+                fields:
+                  - { name: es, label: Castellano, widget: string, required: false }
+                  - { name: ca, label: Català, widget: string, required: false }
+                  - { name: en, label: English, widget: string, required: false }
+              - name: display
+                label: Estilo del título
+                widget: select
+                options: ["script", "caps"]
+                default: caps
+              - name: items
+                label: Productos
+                widget: list
+                summary: "{{fields.name.es}} — {{fields.price}} €"
+                fields:
+                  - { name: id, label: Id interno, widget: string }
+                  - name: name
+                    label: Nombre
+                    widget: object
+                    fields:
+                      - { name: es, label: Castellano, widget: string }
+                      - { name: ca, label: Català, widget: string }
+                      - { name: en, label: English, widget: string }
+                  - name: description
+                    label: Descripción (opcional)
+                    widget: object
+                    fields:
+                      - { name: es, label: Castellano, widget: string, required: false }
+                      - { name: ca, label: Català, widget: string, required: false }
+                      - { name: en, label: English, widget: string, required: false }
+                  - { name: price, label: Precio (€), widget: number, value_type: float, min: 0, step: 0.1 }
+                  - { name: available, label: Disponible hoy, widget: boolean, default: true }
+
+  - name: media
+    label: Fotos (carrusel y galerías)
+    files:
+      - name: media
+        label: Imágenes del sitio
+        file: src/data/media.json
+        fields:
+          - name: carousel
+            label: Carrusel de inicio
+            widget: list
+            summary: "{{fields.id}}"
+            fields:
+              - { name: id, label: Id, widget: string }
+              - name: alt
+                label: Texto alternativo
+                widget: object
+                fields:
+                  - { name: es, label: Castellano, widget: string }
+                  - { name: ca, label: Català, widget: string }
+                  - { name: en, label: English, widget: string }
+              - { name: src, label: Imagen, widget: image, required: false, hint: "Déjalo vacío para mostrar el placeholder." }
+          - name: galleries
+            label: Galerías de servicios
+            widget: object
+            fields:
+              - name: bar
+                label: Bar
+                widget: list
+                field: { name: image, label: Foto, widget: image }
+              - name: eventos-privados
+                label: Eventos privados
+                widget: list
+                field: { name: image, label: Foto, widget: image }
+              - name: padel
+                label: Pádel
+                widget: list
+                field: { name: image, label: Foto, widget: image }
+              - name: futbol-sala
+                label: Fútbol sala
+                widget: list
+                field: { name: image, label: Foto, widget: image }
+              - name: volley
+                label: Vóley
+                widget: list
+                field: { name: image, label: Foto, widget: image }
+
+  - name: blog_es
+    label: Blog (Castellano)
+    folder: src/content/blog/es
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: description, label: Resumen, widget: text }
+      - { name: pubDate, label: Fecha, widget: datetime }
+      - { name: lang, label: Idioma, widget: hidden, default: es }
+      - { name: translationKey, label: Clave entre idiomas, widget: string, hint: "La misma en ES/CA/EN. Ej: torneo-padel" }
+      - { name: draft, label: Borrador, widget: boolean, default: false }
+      - { name: body, label: Contenido, widget: markdown }
+
+  - name: blog_ca
+    label: Blog (Català)
+    folder: src/content/blog/ca
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Títol, widget: string }
+      - { name: description, label: Resum, widget: text }
+      - { name: pubDate, label: Data, widget: datetime }
+      - { name: lang, label: Idioma, widget: hidden, default: ca }
+      - { name: translationKey, label: Clau entre idiomes, widget: string }
+      - { name: draft, label: Esborrany, widget: boolean, default: false }
+      - { name: body, label: Contingut, widget: markdown }
+
+  - name: blog_en
+    label: Blog (English)
+    folder: src/content/blog/en
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: pubDate, label: Date, widget: datetime }
+      - { name: lang, label: Language, widget: hidden, default: en }
+      - { name: translationKey, label: Shared key, widget: string }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+      - { name: body, label: Body, widget: markdown }

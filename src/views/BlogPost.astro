@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from "astro:content";
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import { localizePath } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+  translationKey: string;
+}
+
+const { lang, translationKey } = Astro.props;
+const t = useTranslations(lang);
+const posts = await getCollection(
+  "blog",
+  (entry) => entry.data.lang === lang && entry.data.translationKey === translationKey && !entry.data.draft,
+);
+const post = posts[0];
+if (!post) {
+  throw new Error(`Missing blog post ${translationKey} (${lang})`);
+}
+const { Content } = await render(post);
+---
+
+<article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+  <a href={localizePath(lang, "/blog")} class="text-sm text-muted hover:text-ink">← {t.blog.back}</a>
+  <p class="mt-6 text-xs uppercase tracking-wider text-muted">
+    {t.blog.published}
+    <time datetime={post.data.pubDate.toISOString()}>
+      {post.data.pubDate.toLocaleDateString(lang === "en" ? "en-GB" : lang === "ca" ? "ca-ES" : "es-ES")}
+    </time>
+  </p>
+  <h1 class="mt-2 font-display text-5xl uppercase">{post.data.title}</h1>
+  <p class="mt-3 text-lg text-muted">{post.data.description}</p>
+  <div class="prose-montesion mt-8 space-y-4 text-base leading-7 text-ink/85">
+    <Content />
+  </div>
+</article>

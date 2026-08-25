@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ServicePage from "../../../views/ServicePage.astro";
+import { isLang, type Lang } from "../../../i18n/config";
+import { useTranslations } from "../../../i18n/ui";
+import { serviceSlugs, type ServiceSlug } from "../../../data/services";
+
+export function getStaticPaths() {
+  return ["ca", "en"].flatMap((lang) => serviceSlugs.map((slug) => ({ params: { lang, slug } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.slug as ServiceSlug;
+if (!isLang(lang)) throw new Error("Invalid lang");
+const t = useTranslations(lang);
+const item = t.services.items[slug];
+---
+
+<BaseLayout lang={lang} title={item.name} description={item.summary} path={`/servicios/${slug}`}>
+  <ServicePage lang={lang} slug={slug} />
+</BaseLayout>

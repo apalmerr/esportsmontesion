@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HomePage from "../views/HomePage.astro";
+import { useTranslations } from "../i18n/ui";
+
+const lang = "es" as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t.home.title} description={t.home.lead} path="/">
+  <HomePage lang={lang} />
+</BaseLayout>
