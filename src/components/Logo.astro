@@ -4,7 +4,15 @@ interface Props {
   alt?: string;
 }
 
-const { class: className = "h-11 w-auto", alt = "C.D.E. Montesión" } = Astro.props;
+const { class: className = "h-12 w-auto", alt = "C.D.E. Montesión" } = Astro.props;
 ---
 
-<img src="/images/logo.svg" alt={alt} width="80" height="94" class:list={[className, "object-contain"]} />
+<span class="inline-flex shrink-0 items-center justify-center rounded-md bg-sand p-0.5 ring-1 ring-white/25">
+  <img
+    src="/images/logo.svg"
+    alt={alt}
+    width="96"
+    height="112"
+    class:list={[className, "object-contain object-center"]}
+  />
+</span>
