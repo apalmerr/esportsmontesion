@@ -61,7 +61,7 @@ Rutas principales:
 
 1. En Netlify: activa **Identity** e **Git Gateway** (Identity → Services → Git Gateway).
 2. Invita al propietario del club como usuario.
-3. Entra en `https://TU-DOMINIO/admin`, edita precios o productos y publica.
+3. Entra en `https://TU-DOMINIO/admin/` (o `/admin/index.html`), edita precios o productos y publica.
 4. Netlify vuelve a construir el sitio solo.
 
 **Opción B — Archivo JSON**

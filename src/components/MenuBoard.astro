@@ -35,6 +35,20 @@ const dateLabel = (lang: Lang) =>
             {t.carta.updated}: {dateLabel(lang)}
           </p>
         </div>
+        <div class="mt-4 flex items-center gap-2 text-sm" aria-label={t.language.choose}>
+          {languages.map((code) => (
+            <a
+              href="/carta"
+              data-set-lang={code}
+              class:list={[
+                "rounded-full px-3 py-1 font-semibold",
+                code === lang ? "bg-navy text-sand" : "bg-white text-navy border border-navy/15",
+              ]}
+            >
+              {code.toUpperCase()}
+            </a>
+          ))}
+        </div>
         <p class="mt-3 text-sm text-muted">{t.carta.lead}</p>
         {carta.notice[lang] && (
           <p class="mt-4 rounded-2xl border border-line bg-mist px-4 py-3 text-sm">{carta.notice[lang]}</p>
@@ -76,6 +90,9 @@ const dateLabel = (lang: Lang) =>
       node.classList.toggle("hidden", node.dataset.cartaLang !== lang);
     });
     document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang-current]").forEach((node) => {
+      node.textContent = lang.toUpperCase();
+    });
   };
 
   const match = document.cookie.match(/(?:^|;\s*)lang=(es|ca|en)/);

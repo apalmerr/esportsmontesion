@@ -1,0 +1,7 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: "ca" } }, { params: { lang: "en" } }];
+}
+
+return Astro.redirect("/carta");
+---

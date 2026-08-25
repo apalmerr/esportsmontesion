@@ -18,8 +18,10 @@ const options: Lang[] = ["es", "ca", "en"];
   <button
     type="button"
     class:list={[
-      "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold tracking-wide text-sand uppercase",
-      compact && "border-navy/15 bg-navy/5 text-navy",
+      "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wide uppercase",
+      compact
+        ? "border-navy/20 bg-white text-navy shadow-sm"
+        : "border-white/15 bg-white/5 text-sand",
     ]}
     aria-expanded="false"
     aria-haspopup="listbox"
@@ -27,7 +29,7 @@ const options: Lang[] = ["es", "ca", "en"];
     data-lang-button
   >
     <span class="size-1.5 rounded-full bg-field-light"></span>
-    {languageShort[lang]}
+    <span data-lang-current>{languageShort[lang]}</span>
     <svg class="size-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
       <path
         fill-rule="evenodd"
@@ -37,8 +39,8 @@ const options: Lang[] = ["es", "ca", "en"];
   </button>
   <ul
     class:list={[
-      "absolute right-0 z-40 mt-2 hidden min-w-40 overflow-hidden rounded-xl border border-white/10 bg-navy-deep py-1 shadow-xl",
-      compact && "border-line bg-white",
+      "absolute right-0 z-40 mt-2 hidden min-w-40 overflow-hidden rounded-xl border py-1 shadow-xl",
+      compact ? "border-line bg-white" : "border-white/10 bg-navy-deep",
     ]}
     role="listbox"
     data-lang-menu
@@ -51,8 +53,8 @@ const options: Lang[] = ["es", "ca", "en"];
             hreflang={code}
             data-set-lang={code}
             class:list={[
-              "block px-3 py-2 text-sm text-sand/90 hover:bg-white/10",
-              compact && "text-ink hover:bg-mist",
+              "block px-3 py-2 text-sm",
+              compact ? "text-ink hover:bg-mist" : "text-sand/90 hover:bg-white/10",
               code === lang && "font-semibold",
             ]}
             aria-current={code === lang ? "true" : undefined}
