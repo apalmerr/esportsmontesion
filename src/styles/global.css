@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #1a2744;
+  --color-navy-deep: #10182b;
+  --color-ink: #141b28;
+  --color-field: #2f6b4f;
+  --color-field-light: #3f8a64;
+  --color-sand: #f4efe6;
+  --color-mist: #e7edf3;
+  --color-line: #d5dce6;
+  --color-muted: #5c677a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-sand);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-field) 35%, white);
+}
+
+.placeholder-frame {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0)),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 12px,
+      rgba(255, 255, 255, 0.04) 12px,
+      rgba(255, 255, 255, 0.04) 13px
+    );
+}
+
+.prose-montesion a {
+  color: var(--color-field);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-montesion strong {
+  font-weight: 700;
+}
+
+.prose-montesion ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}

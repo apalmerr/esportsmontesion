@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MenuBoard from "../components/MenuBoard.astro";
+import { defaultLang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import carta from "../data/carta.json";
+import type { Carta } from "../data/types";
+
+const t = useTranslations(defaultLang);
+const menu = carta as Carta;
+---
+
+<BaseLayout lang={defaultLang} title={t.carta.title} description={t.carta.lead} path="/carta" compact>
+  <div class="mx-auto max-w-xl px-4 py-8 sm:px-6">
+    <MenuBoard carta={menu} initialLang={defaultLang} />
+    <p class="mt-10 text-center text-sm">
+      <a class="font-semibold text-field" href="/">{t.carta.backHome} →</a>
+    </p>
+  </div>
+</BaseLayout>

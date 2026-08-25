@@ -1,0 +1,47 @@
+---
+import { type Lang } from "../i18n/config";
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+---
+
+<script is:inline define:vars={{ lang, path }}>
+  (function () {
+    try {
+      var ua = navigator.userAgent || "";
+      if (/bot|crawler|spider|google|bing|yandex|baidu|duckduck|slurp|facebook/i.test(ua)) return;
+
+      var match = document.cookie.match(/(?:^|;\s*)lang=(es|ca|en)/);
+
+      if (path === "/carta") {
+        if (!match) {
+          var navCarta = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
+          var lowerCarta = String(navCarta).toLowerCase();
+          var detectedCarta = lowerCarta.indexOf("ca") === 0 ? "ca" : lowerCarta.indexOf("en") === 0 ? "en" : "es";
+          document.cookie = "lang=" + detectedCarta + "; Path=/; Max-Age=31536000; SameSite=Lax";
+        }
+        return;
+      }
+
+      if (lang !== "es") {
+        if (!match) document.cookie = "lang=" + lang + "; Path=/; Max-Age=31536000; SameSite=Lax";
+        return;
+      }
+
+      if (match) return;
+
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
+      var lower = String(nav).toLowerCase();
+      var detected = lower.indexOf("ca") === 0 ? "ca" : lower.indexOf("en") === 0 ? "en" : "es";
+      document.cookie = "lang=" + detected + "; Path=/; Max-Age=31536000; SameSite=Lax";
+      if (detected === "es") return;
+
+      var nextPath = "/" + detected + (path === "/" ? "" : path);
+      if (nextPath !== location.pathname) location.replace(nextPath);
+    } catch (e) {}
+  })();
+</script>

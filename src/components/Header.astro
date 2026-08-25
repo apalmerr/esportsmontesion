@@ -1,0 +1,122 @@
+---
+import Logo from "./Logo.astro";
+import LanguageSelector from "./LanguageSelector.astro";
+import { type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import { localizePath } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+  compact?: boolean;
+}
+
+const { lang, currentPath, compact = false } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { href: localizePath(lang, "/"), label: t.nav.home, match: "/" },
+  { href: localizePath(lang, "/servicios"), label: t.nav.services, match: "/servicios" },
+  { href: localizePath(lang, "/blog"), label: t.nav.blog, match: "/blog" },
+  { href: localizePath(lang, "/contacto"), label: t.nav.contact, match: "/contacto" },
+];
+
+const isActive = (match: string) => {
+  if (match === "/") return currentPath === "/";
+  return currentPath === match || currentPath.startsWith(`${match}/`);
+};
+---
+
+<header
+  class:list={[
+    "sticky top-0 z-30 border-b backdrop-blur-md",
+    compact ? "border-line/80 bg-sand/90" : "border-white/10 bg-navy-deep/90 text-sand",
+  ]}
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href={localizePath(lang, "/")} class="flex items-center gap-3 min-w-0">
+      <Logo class="h-10 w-10 shrink-0" />
+      <span class="min-w-0">
+        <span class="block truncate font-display text-lg leading-none uppercase sm:text-xl">{t.clubShort}</span>
+        {!compact && <span class="mt-0.5 hidden text-[11px] tracking-wide text-sand/60 sm:block">{t.tagline}</span>}
+      </span>
+    </a>
+
+    {
+      !compact && (
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class:list={[
+                "rounded-full px-3 py-2 text-sm font-medium transition",
+                isActive(link.match) ? "bg-white/10 text-white" : "text-sand/75 hover:bg-white/5 hover:text-white",
+              ]}
+              aria-current={isActive(link.match) ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="/carta"
+            class="ml-2 rounded-full bg-field px-3 py-2 text-sm font-semibold text-white hover:bg-field-light"
+          >
+            {t.nav.menu}
+          </a>
+        </nav>
+      )
+    }
+
+    <div class="flex items-center gap-2">
+      <LanguageSelector lang={lang} currentPath={currentPath} compact={compact} />
+      {
+        !compact && (
+          <button
+            type="button"
+            class="inline-flex size-10 items-center justify-center rounded-full border border-white/15 lg:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            data-menu-button
+            aria-label={t.nav.openMenu}
+          >
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    !compact && (
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-navy-deep lg:hidden" data-menu-panel>
+        <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class="rounded-xl px-3 py-3 text-base font-medium text-sand/90 hover:bg-white/5"
+              aria-current={isActive(link.match) ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a href="/carta" class="mt-2 rounded-xl bg-field px-3 py-3 text-center font-semibold text-white">
+            {t.nav.menu}
+          </a>
+        </nav>
+      </div>
+    )
+  }
+</header>
+
+<script>
+  const button = document.querySelector("[data-menu-button]");
+  const panel = document.querySelector("[data-menu-panel]");
+  if (button instanceof HTMLElement && panel instanceof HTMLElement) {
+    button.addEventListener("click", () => {
+      const open = panel.classList.toggle("hidden") === false;
+      button.setAttribute("aria-expanded", String(open));
+    });
+  }
+</script>

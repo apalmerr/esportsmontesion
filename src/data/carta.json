@@ -1,0 +1,91 @@
+{
+  "updatedAt": "2026-08-25",
+  "notice": {
+    "es": "Precios con IVA incluido. Pregunta en barra si quieres saber alérgenos.",
+    "ca": "Preus amb IVA inclòs. Pregunta a la barra si vols saber al·lèrgens.",
+    "en": "Prices include VAT. Ask at the bar about allergens."
+  },
+  "categories": [
+    {
+      "id": "bebidas-frias",
+      "name": { "es": "Bebidas frías", "ca": "Begudes fredes", "en": "Cold drinks" },
+      "items": [
+        {
+          "id": "agua",
+          "name": { "es": "Agua 50cl", "ca": "Aigua 50cl", "en": "Water 50cl" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 1.5,
+          "available": true
+        },
+        {
+          "id": "refresco",
+          "name": { "es": "Refresco", "ca": "Refresc", "en": "Soft drink" },
+          "description": { "es": "Cola, naranja, limón o tónica", "ca": "Cola, taronja, llimona o tònica", "en": "Cola, orange, lemon or tonic" },
+          "price": 2.2,
+          "available": true
+        },
+        {
+          "id": "cerveza",
+          "name": { "es": "Cerveza caña", "ca": "Cervesa canya", "en": "Draft beer" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 2.0,
+          "available": true
+        },
+        {
+          "id": "cerveza-tercio",
+          "name": { "es": "Cerveza tercio", "ca": "Cervesa terç", "en": "Bottled beer" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 2.5,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "bebidas-calientes",
+      "name": { "es": "Bebidas calientes", "ca": "Begudes calentes", "en": "Hot drinks" },
+      "items": [
+        {
+          "id": "cafe",
+          "name": { "es": "Café", "ca": "Cafè", "en": "Coffee" },
+          "description": { "es": "Solo, cortado o con leche", "ca": "Sol, tallat o amb llet", "en": "Espresso, cortado or with milk" },
+          "price": 1.4,
+          "available": true
+        },
+        {
+          "id": "infusion",
+          "name": { "es": "Infusión", "ca": "Infusió", "en": "Herbal tea" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 1.5,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "para-pitar",
+      "name": { "es": "Para picar", "ca": "Per picar", "en": "Snacks" },
+      "items": [
+        {
+          "id": "patatas",
+          "name": { "es": "Patatas chips", "ca": "Patates xips", "en": "Crisps" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 1.8,
+          "available": true
+        },
+        {
+          "id": "olivas",
+          "name": { "es": "Olivas", "ca": "Olives", "en": "Olives" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 2.0,
+          "available": true
+        },
+        {
+          "id": "bocadillo",
+          "name": { "es": "Bocadillo del día", "ca": "Entrepà del dia", "en": "Sandwich of the day" },
+          "description": { "es": "Pregunta en barra la especialidad", "ca": "Pregunta a la barra l'especialitat", "en": "Ask at the bar for today's special" },
+          "price": 4.5,
+          "available": true
+        }
+      ]
+    }
+  ]
+}
