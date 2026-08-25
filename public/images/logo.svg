@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" fill="none" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">C.D.E. Montesión</title>
+  <path fill="#0B2340" stroke="#FFFFFF" stroke-width="7" d="M120 14 L214 52 V140 C214 196 170 238 120 260 C70 238 26 196 26 140 V52 Z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="2" d="M120 26 L202 60 V140 C202 188 164 226 120 246 C76 226 38 188 38 140 V60 Z"/>
+  <text x="120" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" letter-spacing="4">C.D.E.</text>
+  <text x="120" y="92" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">Montesión</text>
+  <path stroke="#FFFFFF" stroke-width="3.4" d="M52 176 V128 C52 110 68 98 86 98 h12 V176"/>
+  <path stroke="#FFFFFF" stroke-width="3.4" d="M98 176 V104 C98 88 108 78 120 78 C132 78 142 88 142 104 V176"/>
+  <path stroke="#FFFFFF" stroke-width="3.4" d="M142 176 V128 C142 110 158 98 176 98 h12 V176"/>
+  <g stroke="#FFFFFF" stroke-width="1.4" opacity="0.85">
+    <path d="M58 136 h18 M58 148 h18 M58 160 h18"/>
+    <path d="M164 136 h18 M164 148 h18 M164 160 h18"/>
+  </g>
+  <path stroke="#FFFFFF" stroke-width="3" d="M120 108 v22 M112 116 h16"/>
+  <path stroke="#FFFFFF" stroke-width="2.4" d="M120 130 v28"/>
+  <ellipse cx="120" cy="138" rx="10" ry="4" stroke="#FFFFFF" stroke-width="2"/>
+  <ellipse cx="120" cy="152" rx="16" ry="5" stroke="#FFFFFF" stroke-width="2"/>
+  <path stroke="#FFFFFF" stroke-width="1.6" d="M112 138 q8 8 16 0 M106 152 q14 8 28 0"/>
+  <path stroke="#FFFFFF" stroke-width="1.8" d="M54 176 c6-10 14-10 16 0 M170 176 c6-10 14-10 16 0"/>
+</svg>

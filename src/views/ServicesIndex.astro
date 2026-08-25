@@ -1,5 +1,6 @@
 ---
 import ServiceCard from "../components/ServiceCard.astro";
+import ActionButtons from "../components/ActionButtons.astro";
 import type { Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
 import { serviceSlugs } from "../data/services";
@@ -16,6 +17,9 @@ const t = useTranslations(lang);
   <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
     <h1 class="font-display text-5xl uppercase sm:text-6xl">{t.services.title}</h1>
     <p class="mt-3 max-w-2xl text-sand/75">{t.services.lead}</p>
+    <div class="mt-6">
+      <ActionButtons lang={lang} showPlaytomic showWhatsapp showCall />
+    </div>
   </div>
 </section>
 <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">

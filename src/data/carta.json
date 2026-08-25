@@ -1,88 +1,204 @@
 {
   "updatedAt": "2026-08-25",
   "notice": {
-    "es": "Precios con IVA incluido. Pregunta en barra si quieres saber alérgenos.",
-    "ca": "Preus amb IVA inclòs. Pregunta a la barra si vols saber al·lèrgens.",
-    "en": "Prices include VAT. Ask at the bar about allergens."
+    "es": "Precios con IVA. Pregunta en barra por alérgenos o cambios del día.",
+    "ca": "Preus amb IVA. Pregunta a la barra pels al·lèrgens o canvis del dia.",
+    "en": "Prices include VAT. Ask at the bar about allergens or daily changes."
   },
   "categories": [
     {
-      "id": "bebidas-frias",
-      "name": { "es": "Bebidas frías", "ca": "Begudes fredes", "en": "Cold drinks" },
+      "id": "picoteo",
+      "display": "script",
+      "name": { "es": "Picoteo", "ca": "Pica-pica", "en": "Snacks" },
+      "note": { "es": "", "ca": "", "en": "" },
       "items": [
         {
-          "id": "agua",
-          "name": { "es": "Agua 50cl", "ca": "Aigua 50cl", "en": "Water 50cl" },
+          "id": "croquetas",
+          "name": { "es": "Croquetas surtidas", "ca": "Croquetes surtides", "en": "Assorted croquettes" },
           "description": { "es": "", "ca": "", "en": "" },
-          "price": 1.5,
+          "price": 7.5,
           "available": true
         },
         {
-          "id": "refresco",
-          "name": { "es": "Refresco", "ca": "Refresc", "en": "Soft drink" },
-          "description": { "es": "Cola, naranja, limón o tónica", "ca": "Cola, taronja, llimona o tònica", "en": "Cola, orange, lemon or tonic" },
-          "price": 2.2,
+          "id": "nachos-club",
+          "name": { "es": "Nachos Club", "ca": "Nachos Club", "en": "Club nachos" },
+          "description": {
+            "es": "Honey, sobrasada, queso y wakamole",
+            "ca": "Honey, sobrassada, formatge i wakamole",
+            "en": "Honey, sobrasada, cheese and wakamole"
+          },
+          "price": 7.5,
           "available": true
         },
         {
-          "id": "cerveza",
-          "name": { "es": "Cerveza caña", "ca": "Cervesa canya", "en": "Draft beer" },
+          "id": "patatas-fritas",
+          "name": { "es": "Patatas fritas", "ca": "Patates fregides", "en": "French fries" },
           "description": { "es": "", "ca": "", "en": "" },
-          "price": 2.0,
+          "price": 4,
           "available": true
         },
         {
-          "id": "cerveza-tercio",
-          "name": { "es": "Cerveza tercio", "ca": "Cervesa terç", "en": "Bottled beer" },
+          "id": "boniato",
+          "name": { "es": "Boniato frito", "ca": "Moniato fregit", "en": "Fried sweet potato" },
           "description": { "es": "", "ca": "", "en": "" },
-          "price": 2.5,
-          "available": true
-        }
-      ]
-    },
-    {
-      "id": "bebidas-calientes",
-      "name": { "es": "Bebidas calientes", "ca": "Begudes calentes", "en": "Hot drinks" },
-      "items": [
-        {
-          "id": "cafe",
-          "name": { "es": "Café", "ca": "Cafè", "en": "Coffee" },
-          "description": { "es": "Solo, cortado o con leche", "ca": "Sol, tallat o amb llet", "en": "Espresso, cortado or with milk" },
-          "price": 1.4,
-          "available": true
-        },
-        {
-          "id": "infusion",
-          "name": { "es": "Infusión", "ca": "Infusió", "en": "Herbal tea" },
-          "description": { "es": "", "ca": "", "en": "" },
-          "price": 1.5,
-          "available": true
-        }
-      ]
-    },
-    {
-      "id": "para-pitar",
-      "name": { "es": "Para picar", "ca": "Per picar", "en": "Snacks" },
-      "items": [
-        {
-          "id": "patatas",
-          "name": { "es": "Patatas chips", "ca": "Patates xips", "en": "Crisps" },
-          "description": { "es": "", "ca": "", "en": "" },
-          "price": 1.8,
-          "available": true
-        },
-        {
-          "id": "olivas",
-          "name": { "es": "Olivas", "ca": "Olives", "en": "Olives" },
-          "description": { "es": "", "ca": "", "en": "" },
-          "price": 2.0,
-          "available": true
-        },
-        {
-          "id": "bocadillo",
-          "name": { "es": "Bocadillo del día", "ca": "Entrepà del dia", "en": "Sandwich of the day" },
-          "description": { "es": "Pregunta en barra la especialidad", "ca": "Pregunta a la barra l'especialitat", "en": "Ask at the bar for today's special" },
           "price": 4.5,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "pambolis",
+      "display": "caps",
+      "name": { "es": "Pambolis", "ca": "Pambolis", "en": "Pambolis" },
+      "note": {
+        "es": "Precio por rebanada",
+        "ca": "Preu per llesca",
+        "en": "Price per slice"
+      },
+      "items": [
+        {
+          "id": "pamboli-clasicos",
+          "name": { "es": "Clásicos", "ca": "Clàssics", "en": "Classics" },
+          "description": {
+            "es": "Serrano, york, chorizo, queso, atún o sobrasada",
+            "ca": "Serrà, york, xoriço, formatge, tonyina o sobrassada",
+            "en": "Serrano, ham, chorizo, cheese, tuna or sobrasada"
+          },
+          "price": 4.5,
+          "available": true
+        },
+        {
+          "id": "pamboli-aguacate",
+          "name": { "es": "Aguacate", "ca": "Alvocat", "en": "Avocado" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 5.5,
+          "available": true
+        },
+        {
+          "id": "pamboli-salmon",
+          "name": { "es": "Salmón y wakamole", "ca": "Salmó i wakamole", "en": "Salmon and wakamole" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 6.5,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "pizza",
+      "display": "caps",
+      "name": { "es": "Pizza", "ca": "Pizza", "en": "Pizza" },
+      "note": {
+        "es": "+1 € por ingrediente extra",
+        "ca": "+1 € per ingredient extra",
+        "en": "+€1 per extra topping"
+      },
+      "items": [
+        {
+          "id": "pizza-york-queso",
+          "name": { "es": "York queso / Margarita", "ca": "York formatge / Margarita", "en": "Ham & cheese / Margherita" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 10.9,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "pokes",
+      "display": "caps",
+      "name": { "es": "Pokes", "ca": "Pokes", "en": "Poke bowls" },
+      "note": {
+        "es": "Arroz blanco o quinoa, wakame, aguacate, mango, brotes de soja y cebolla crispy",
+        "ca": "Arròs blanc o quinoa, wakame, alvocat, mango, brots de soja i ceba crispy",
+        "en": "White rice or quinoa, wakame, avocado, mango, bean sprouts and crispy onion"
+      },
+      "items": [
+        {
+          "id": "poke-salmon",
+          "name": { "es": "De salmón", "ca": "De salmó", "en": "Salmon" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 11.9,
+          "available": true
+        },
+        {
+          "id": "poke-pollo",
+          "name": { "es": "De pollo crujiente", "ca": "De pollastre cruixent", "en": "Crispy chicken" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 10.9,
+          "available": true
+        },
+        {
+          "id": "poke-atun",
+          "name": { "es": "De atún", "ca": "De tonyina", "en": "Tuna" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 9.9,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "wraps",
+      "display": "caps",
+      "name": { "es": "Wraps", "ca": "Wraps", "en": "Wraps" },
+      "note": {
+        "es": "Philadelphia, tomate, lechuga, mango, aguacate, cebolla crispy y salsa miel-mostaza",
+        "ca": "Philadelphia, tomàquet, enciam, mango, alvocat, ceba crispy i salsa mel-mostassa",
+        "en": "Philadelphia, tomato, lettuce, mango, avocado, crispy onion and honey-mustard sauce"
+      },
+      "items": [
+        {
+          "id": "wrap-salmon",
+          "name": { "es": "De salmón", "ca": "De salmó", "en": "Salmon" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 10.9,
+          "available": true
+        },
+        {
+          "id": "wrap-pollo",
+          "name": { "es": "De pollo crujiente", "ca": "De pollastre cruixent", "en": "Crispy chicken" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 9.9,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "burger-club",
+      "display": "caps",
+      "name": { "es": "Burger Club", "ca": "Burger Club", "en": "Club burger" },
+      "note": {
+        "es": "Pan brioche. Patatas incluidas",
+        "ca": "Pa brioche. Patates incloses",
+        "en": "Brioche bun. Fries included"
+      },
+      "items": [
+        {
+          "id": "burger-ternera",
+          "name": { "es": "Ternera nacional 200 g", "ca": "Vedella nacional 200 g", "en": "Spanish beef 200 g" },
+          "description": {
+            "es": "Tomate, lechuga, bacon, cebolla crispy, queso de cabra y mermelada de tomate",
+            "ca": "Tomàquet, enciam, bacon, ceba crispy, formatge de cabra i melmelada de tomàquet",
+            "en": "Tomato, lettuce, bacon, crispy onion, goat cheese and tomato jam"
+          },
+          "price": 14.9,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "frankfurt-club",
+      "display": "caps",
+      "name": { "es": "Frankfurt Club", "ca": "Frankfurt Club", "en": "Club frankfurter" },
+      "note": {
+        "es": "Pan brioche. Patatas +2 €",
+        "ca": "Pa brioche. Patates +2 €",
+        "en": "Brioche bun. Fries +€2"
+      },
+      "items": [
+        {
+          "id": "frankfurt",
+          "name": { "es": "Cebolla crispy y salsa burger", "ca": "Ceba crispy i salsa burger", "en": "Crispy onion and burger sauce" },
+          "description": { "es": "", "ca": "", "en": "" },
+          "price": 6.9,
           "available": true
         }
       ]

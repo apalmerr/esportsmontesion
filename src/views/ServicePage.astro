@@ -1,9 +1,10 @@
 ---
 import Gallery from "../components/Gallery.astro";
+import ActionButtons from "../components/ActionButtons.astro";
 import type { Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
 import { localizePath } from "../i18n/utils";
-import { serviceAccent, type ServiceSlug } from "../data/services";
+import { courtServices, serviceAccent, type ServiceSlug } from "../data/services";
 import media from "../data/media.json";
 
 interface Props {
@@ -15,9 +16,11 @@ const { lang, slug } = Astro.props;
 const t = useTranslations(lang);
 const item = t.services.items[slug];
 const images = media.galleries[slug] ?? [];
+const isCourt = courtServices.includes(slug);
+const isBar = slug === "bar";
 ---
 
-<section class:list={["bg-navy text-sand"]}>
+<section class="bg-navy text-sand">
   <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
     <a href={localizePath(lang, "/servicios")} class="text-sm text-sand/70 hover:text-white">← {t.services.back}</a>
     <div class:list={["mt-6 overflow-hidden rounded-[2rem] placeholder-frame bg-gradient-to-br", serviceAccent[slug]]}>
@@ -28,13 +31,30 @@ const images = media.galleries[slug] ?? [];
   </div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+<section class="mx-auto max-w-6xl px-4 py-10 pb-28 sm:px-6 lg:pb-10">
   <p class="max-w-3xl text-lg text-ink/80">{item.description}</p>
-  <a
-    href={localizePath(lang, "/contacto")}
-    class="mt-6 inline-flex rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-sand hover:bg-navy-deep"
-  >
-    {t.services.ctaContact}
-  </a>
+  <p class="mt-4 text-sm text-muted">{t.services.reserveLead}</p>
+  <div class="mt-5">
+    <ActionButtons
+      lang={lang}
+      showPlaytomic={isCourt}
+      showCarta={isBar}
+      showCall
+      showWhatsapp
+      message={`${t.actions.whatsappMessage} ${item.name}`}
+    />
+  </div>
   <Gallery lang={lang} images={images} />
 </section>
+
+<div class="fixed inset-x-0 bottom-0 z-20 border-t border-navy/10 bg-sand/95 p-3 backdrop-blur lg:hidden">
+  <ActionButtons
+    lang={lang}
+    compact
+    showPlaytomic={isCourt}
+    showCarta={isBar}
+    showCall
+    showWhatsapp
+    message={`${t.actions.whatsappMessage} ${item.name}`}
+  />
+</div>

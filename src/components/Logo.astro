@@ -1,15 +1,10 @@
 ---
 interface Props {
   class?: string;
+  alt?: string;
 }
 
-const { class: className = "h-10 w-10" } = Astro.props;
+const { class: className = "h-11 w-auto", alt = "C.D.E. Montesión" } = Astro.props;
 ---
 
-<img
-  src="/images/logo-placeholder.svg"
-  alt=""
-  width="80"
-  height="80"
-  class:list={[className, "rounded-xl"]}
-/>
+<img src="/images/logo.svg" alt={alt} width="80" height="94" class:list={[className, "object-contain"]} />

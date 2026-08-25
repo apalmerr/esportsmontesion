@@ -30,12 +30,12 @@ const isActive = (match: string) => {
 <header
   class:list={[
     "sticky top-0 z-30 border-b backdrop-blur-md",
-    compact ? "border-line/80 bg-sand/90" : "border-white/10 bg-navy-deep/90 text-sand",
+    compact ? "border-navy/10 bg-carta/95" : "border-white/10 bg-navy-deep/90 text-sand",
   ]}
 >
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href={localizePath(lang, "/")} class="flex items-center gap-3 min-w-0">
-      <Logo class="h-10 w-10 shrink-0" />
+      <Logo class="h-12 w-10 shrink-0" alt={t.clubShort} />
       <span class="min-w-0">
         <span class="block truncate font-display text-lg leading-none uppercase sm:text-xl">{t.clubShort}</span>
         {!compact && <span class="mt-0.5 hidden text-[11px] tracking-wide text-sand/60 sm:block">{t.tagline}</span>}
@@ -59,7 +59,7 @@ const isActive = (match: string) => {
           ))}
           <a
             href="/carta"
-            class="ml-2 rounded-full bg-field px-3 py-2 text-sm font-semibold text-white hover:bg-field-light"
+            class="ml-2 rounded-full bg-accent px-3 py-2 text-sm font-semibold text-white hover:bg-accent-dark"
           >
             {t.nav.menu}
           </a>
@@ -101,7 +101,7 @@ const isActive = (match: string) => {
               {link.label}
             </a>
           ))}
-          <a href="/carta" class="mt-2 rounded-xl bg-field px-3 py-3 text-center font-semibold text-white">
+          <a href="/carta" class="mt-2 rounded-xl bg-accent px-3 py-3 text-center font-semibold text-white">
             {t.nav.menu}
           </a>
         </nav>

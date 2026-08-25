@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", ui-serif, serif;
+  --font-script: "Cormorant Garamond", "Times New Roman", ui-serif, serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy: #1a2744;
-  --color-navy-deep: #10182b;
-  --color-ink: #141b28;
-  --color-field: #2f6b4f;
-  --color-field-light: #3f8a64;
-  --color-sand: #f4efe6;
+  --color-navy: #0b2340;
+  --color-navy-deep: #07182c;
+  --color-ink: #122033;
+  --color-accent: #e25c2a;
+  --color-accent-dark: #c44b20;
+  --color-field: #0b2340;
+  --color-field-light: #16365c;
+  --color-sand: #f6f1e8;
+  --color-carta: #eef4fa;
   --color-mist: #e7edf3;
   --color-line: #d5dce6;
   --color-muted: #5c677a;
@@ -30,11 +34,17 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
+}
+
+.font-script {
+  font-family: var(--font-script);
+  font-style: italic;
+  letter-spacing: 0;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-field) 35%, white);
+  background: color-mix(in srgb, var(--color-accent) 28%, white);
 }
 
 .placeholder-frame {
@@ -50,7 +60,7 @@ h3,
 }
 
 .prose-montesion a {
-  color: var(--color-field);
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

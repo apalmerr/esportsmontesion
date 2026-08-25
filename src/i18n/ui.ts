@@ -2,8 +2,8 @@ import { defaultLang, type Lang } from "./config";
 
 export const ui = {
   es: {
-    clubName: "Club Deportivo Esports Montesion",
-    clubShort: "Esports Montesion",
+    clubName: "Club Deportivo Esports Montesión",
+    clubShort: "C.D.E. Montesión",
     tagline: "Deporte, ocio y club. En un mismo sitio.",
     nav: {
       home: "Inicio",
@@ -17,6 +17,13 @@ export const ui = {
     language: {
       label: "Idioma",
       choose: "Elegir idioma",
+    },
+    actions: {
+      call: "Llamar",
+      whatsapp: "WhatsApp",
+      playtomic: "Reservar pista",
+      menu: "Ver la carta",
+      whatsappMessage: "Hola, os escribo desde la web de C.D.E. Montesión.",
     },
     home: {
       kicker: "Club deportivo",
@@ -45,6 +52,7 @@ export const ui = {
       galleryPlaceholder: "Foto pendiente",
       back: "Todos los servicios",
       ctaContact: "Reservar o preguntar",
+      reserveLead: "Reserva pista, llama o escríbenos por WhatsApp.",
       items: {
         bar: {
           name: "Bar",
@@ -91,13 +99,13 @@ export const ui = {
       lead: "Dudas, reservas o eventos privados: escríbenos y te respondemos.",
       infoTitle: "Datos del club",
       address: "Dirección",
-      addressValue: "Dirección pendiente de confirmar",
+      addressValue: "Carrer Andalusia s/n, esquina Carrer Castella-la Manxa, 07013 Palma",
       phone: "Teléfono",
-      phoneValue: "Teléfono pendiente de confirmar",
+      phoneValue: "Añade el teléfono en src/data/club.json",
       email: "Correo",
-      emailValue: "info@esportsmontesion.local",
+      emailValue: "reservasclubmontesion@gmail.com",
       hours: "Horario",
-      hoursValue: "Horario pendiente de confirmar",
+      hoursValue: "Lun–Jue 15:00–23:00 · Vie 09:00–23:00 · Sáb–Dom 09:00–14:00",
       mapPlaceholder: "Espacio para el mapa cuando tengamos la dirección definitiva",
       formTitle: "Escríbenos",
       formName: "Nombre",
@@ -130,8 +138,8 @@ export const ui = {
     },
   },
   ca: {
-    clubName: "Club Esportiu Esports Montesion",
-    clubShort: "Esports Montesion",
+    clubName: "Club Esportiu Esports Montesión",
+    clubShort: "C.D.E. Montesión",
     tagline: "Esport, lleure i club. En un sol lloc.",
     nav: {
       home: "Inici",
@@ -145,6 +153,13 @@ export const ui = {
     language: {
       label: "Idioma",
       choose: "Tria l'idioma",
+    },
+    actions: {
+      call: "Trucar",
+      whatsapp: "WhatsApp",
+      playtomic: "Reservar pista",
+      menu: "Veure la carta",
+      whatsappMessage: "Hola, us escric des del web de C.D.E. Montesión.",
     },
     home: {
       kicker: "Club esportiu",
@@ -173,6 +188,7 @@ export const ui = {
       galleryPlaceholder: "Foto pendent",
       back: "Tots els serveis",
       ctaContact: "Reservar o preguntar",
+      reserveLead: "Reserva pista, truca o escriu-nos per WhatsApp.",
       items: {
         bar: {
           name: "Bar",
@@ -219,13 +235,13 @@ export const ui = {
       lead: "Dubtes, reserves o esdeveniments privats: escriu-nos i et respondrem.",
       infoTitle: "Dades del club",
       address: "Adreça",
-      addressValue: "Adreça pendent de confirmar",
+      addressValue: "Carrer Andalusia s/n, cantonada Carrer Castella-la Manxa, 07013 Palma",
       phone: "Telèfon",
-      phoneValue: "Telèfon pendent de confirmar",
+      phoneValue: "Afegeix el telèfon a src/data/club.json",
       email: "Correu",
-      emailValue: "info@esportsmontesion.local",
+      emailValue: "reservasclubmontesion@gmail.com",
       hours: "Horari",
-      hoursValue: "Horari pendent de confirmar",
+      hoursValue: "Dl–Dj 15:00–23:00 · Dv 09:00–23:00 · Ds–Dg 09:00–14:00",
       mapPlaceholder: "Espai per al mapa quan tinguem l'adreça definitiva",
       formTitle: "Escriu-nos",
       formName: "Nom",
@@ -258,8 +274,8 @@ export const ui = {
     },
   },
   en: {
-    clubName: "Montesion Sports Club",
-    clubShort: "Esports Montesion",
+    clubName: "Montesión Sports Club",
+    clubShort: "C.D.E. Montesión",
     tagline: "Sport, leisure and club life. All in one place.",
     nav: {
       home: "Home",
@@ -273,6 +289,13 @@ export const ui = {
     language: {
       label: "Language",
       choose: "Choose language",
+    },
+    actions: {
+      call: "Call",
+      whatsapp: "WhatsApp",
+      playtomic: "Book a court",
+      menu: "See the menu",
+      whatsappMessage: "Hello, I am writing from the C.D.E. Montesión website.",
     },
     home: {
       kicker: "Sports club",
@@ -301,6 +324,7 @@ export const ui = {
       galleryPlaceholder: "Photo coming soon",
       back: "All services",
       ctaContact: "Book or ask",
+      reserveLead: "Book a court, call us or send a WhatsApp.",
       items: {
         bar: {
           name: "Bar",
@@ -347,13 +371,13 @@ export const ui = {
       lead: "Questions, bookings or private events: write to us and we will get back to you.",
       infoTitle: "Club details",
       address: "Address",
-      addressValue: "Address to be confirmed",
+      addressValue: "Carrer Andalusia s/n, corner of Carrer Castella-la Manxa, 07013 Palma",
       phone: "Phone",
-      phoneValue: "Phone to be confirmed",
+      phoneValue: "Add the phone number in src/data/club.json",
       email: "Email",
-      emailValue: "info@esportsmontesion.local",
+      emailValue: "reservasclubmontesion@gmail.com",
       hours: "Hours",
-      hoursValue: "Hours to be confirmed",
+      hoursValue: "Mon–Thu 15:00–23:00 · Fri 09:00–23:00 · Sat–Sun 09:00–14:00",
       mapPlaceholder: "Map placeholder until we have the final address",
       formTitle: "Write to us",
       formName: "Name",

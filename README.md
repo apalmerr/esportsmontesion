@@ -76,8 +76,10 @@ Edita `src/data/carta.json`:
 
 Hasta que lleguen los materiales reales:
 
-- Logo: `public/images/logo-placeholder.svg`
+- Logo: `public/images/logo.svg` (escudo C.D.E. Montesión)
 - Carrusel y galerías: `src/data/media.json` (rutas vacías = placeholder)
+- Teléfono y WhatsApp: `src/data/club.json` (`phone` y `whatsapp`). Mientras estén vacíos, esos botones llevan a Contacto.
+- Reserva de pista: Playtomic ya está enlazado.
 - Paleta: navy, verde pista y arena (colores neutros deportivos)
 
 Cuando tengas el logo, súbelo a `public/images/` y sustituye `logo-placeholder.svg`. La paleta de Tailwind está en `src/styles/global.css` (`@theme`).

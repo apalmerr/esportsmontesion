@@ -20,7 +20,7 @@ const normalized = images
     return "";
   })
   .filter((item) => (typeof item === "string" ? item.length > 0 : Boolean(item.src)));
-const slots = normalized.length > 0 ? normalized : [null, null, null, null];
+const slots = normalized.length > 0 ? normalized : [null, null, null, null, null, null];
 
 function srcOf(item: string | MediaFile | null) {
   if (!item) return "";

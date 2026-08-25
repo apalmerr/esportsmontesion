@@ -32,7 +32,7 @@ collections:
             widget: list
             summary: "{{fields.name.es}}"
             fields:
-              - { name: id, label: Id interno, widget: string, hint: "Sin espacios. Ej: bebidas-frias" }
+              - { name: id, label: Id interno, widget: string, hint: "Sin espacios. Ej: picoteo" }
               - name: name
                 label: Nombre de la categoría
                 widget: object
@@ -40,6 +40,19 @@ collections:
                   - { name: es, label: Castellano, widget: string }
                   - { name: ca, label: Català, widget: string }
                   - { name: en, label: English, widget: string }
+              - name: note
+                label: Nota de la categoría
+                widget: object
+                required: false
+                fields:
+                  - { name: es, label: Castellano, widget: string, required: false }
+                  - { name: ca, label: Català, widget: string, required: false }
+                  - { name: en, label: English, widget: string, required: false }
+              - name: display
+                label: Estilo del título
+                widget: select
+                options: ["script", "caps"]
+                default: caps
               - name: items
                 label: Productos
                 widget: list

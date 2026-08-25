@@ -1,0 +1,23 @@
+{
+  "name": {
+    "es": "Club Deportivo Esports Montesión",
+    "ca": "Club Esportiu Esports Montesión",
+    "en": "Montesión Sports Club"
+  },
+  "shortName": "C.D.E. Montesión",
+  "address": "Carrer Andalusia s/n, esquina Carrer Castella-la Manxa, 07013 Palma",
+  "mapsUrl": "https://maps.google.com/?q=Carrer+Andalusia+Palma+07013+Montesion",
+  "email": "reservasclubmontesion@gmail.com",
+  "phone": "",
+  "whatsapp": "",
+  "playtomic": {
+    "es": "https://playtomic.com/es/clubs/club-deportivo-esports-montesion",
+    "ca": "https://playtomic.com/es/clubs/club-deportivo-esports-montesion",
+    "en": "https://playtomic.com/clubs/club-deportivo-esports-montesion"
+  },
+  "hours": {
+    "es": "Lun–Jue 15:00–23:00 · Vie 09:00–23:00 · Sáb–Dom 09:00–14:00",
+    "ca": "Dl–Dj 15:00–23:00 · Dv 09:00–23:00 · Ds–Dg 09:00–14:00",
+    "en": "Mon–Thu 15:00–23:00 · Fri 09:00–23:00 · Sat–Sun 09:00–14:00"
+  }
+}
